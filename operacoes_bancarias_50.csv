@@ -1,0 +1,51 @@
+ID_Pedido,Data,Regiao,Bairro,Categoria,Valor_Pedido_RS,Taxa_Plataforma_RS,Custo_Frete_RS,Margem_Contribuicao_RS,Tempo_Entrega_Min,Status,Motivo_Atraso
+OPB-5001,2026-11-01,Sul & Interior,Batel CWB - Alta Renda,Crédito Imobiliário,7676.33,341.1,157.52,183.58,32,Entregue,
+OPB-5002,2026-11-01,Sul & Interior,Batel CWB - Alta Renda,Cartão Black & Spread,5855.82,292.66,90.52,202.14,22,Entregue,
+OPB-5003,2026-11-01,Sudeste Capital,Centro RJ - Câmbio,Antecipação Recebíveis,7926.11,441.37,195.5,245.87,24,Entregue,
+OPB-5004,2026-11-01,Sudeste Capital,Paulista - Private,Crédito Imobiliário,6220.46,352.59,97.2,255.39,21,Entregue,
+OPB-5005,2026-11-02,Sudeste Capital,Faria Lima - Corporate,Antecipação Recebíveis,9526.31,562.4,208.01,354.39,15,Entregue,
+OPB-5006,2026-11-02,Nordeste & Norte,Batista Campos BEL - Microcrédito,Microcrédito Digital,1701.21,52.63,119.9,-67.27,63,Atrasado,Alçada de crédito pendente de comitê
+OPB-5007,2026-11-02,Sul & Interior,Batel CWB - Alta Renda,Crédito Imobiliário,6349.23,332.25,144.51,187.74,22,Entregue,
+OPB-5008,2026-11-02,Sudeste Capital,Paulista - Private,Cartão Black & Spread,8330.27,400.05,122.14,277.91,25,Entregue,
+OPB-5009,2026-11-03,Sul & Interior,Moinhos POA - Investimentos,Capital de Giro PJ,3735.56,168.06,92.82,75.24,30,Entregue,
+OPB-5010,2026-11-03,Sudeste Capital,Centro RJ - Câmbio,Antecipação Recebíveis,3714.36,164.3,87.1,77.2,26,Entregue,
+OPB-5011,2026-11-03,Sul & Interior,Moinhos POA - Investimentos,Capital de Giro PJ,6086.86,267.81,132.91,134.9,25,Entregue,
+OPB-5012,2026-11-03,Sul & Interior,Batel CWB - Alta Renda,Crédito Imobiliário,7787.7,314.25,155.25,159.0,31,Entregue,
+OPB-5013,2026-11-04,Sudeste Capital,Paulista - Private,Cartão Black & Spread,8666.62,373.16,135.2,237.96,26,Entregue,
+OPB-5014,2026-11-04,Sudeste Capital,Faria Lima - Corporate,Câmbio & Remessas,8973.07,472.84,188.07,284.77,21,Entregue,
+OPB-5015,2026-11-04,Nordeste & Norte,Pituba SSA - Crédito Pessoal,Consignado Digital,2847.94,114.86,157.45,-42.59,55,Atrasado,Divergência documental na esteira
+OPB-5016,2026-11-04,Nordeste & Norte,Pituba SSA - Crédito Pessoal,Consignado Digital,2483.48,84.64,154.81,-70.17,57,Atrasado,Divergência documental na esteira
+OPB-5017,2026-11-05,Sudeste Capital,Paulista - Private,Câmbio & Remessas,8755.12,396.32,166.4,229.92,18,Entregue,
+OPB-5018,2026-11-05,Sul & Interior,Batel CWB - Alta Renda,Crédito Imobiliário,7204.39,310.32,154.1,156.22,28,Entregue,
+OPB-5019,2026-11-05,Nordeste & Norte,Boa Viagem REC - Consignado,Consignado Digital,1505.68,63.11,96.97,-33.86,64,Atrasado,Alçada de crédito pendente de comitê
+OPB-5020,2026-11-05,Sudeste Capital,Faria Lima - Corporate,Capital de Giro PJ,6931.17,314.6,168.36,146.24,26,Entregue,
+OPB-5021,2026-11-06,Nordeste & Norte,Batista Campos BEL - Microcrédito,Crédito Pessoal,1259.18,38.9,92.32,-53.42,57,Atrasado,Fila manual de KYC e antifraude
+OPB-5022,2026-11-06,Sudeste Capital,Centro RJ - Câmbio,Antecipação Recebíveis,7080.12,408.15,151.0,257.15,20,Entregue,
+OPB-5023,2026-11-06,Nordeste & Norte,Boa Viagem REC - Consignado,Consignado Digital,2519.5,111.64,140.58,-28.94,64,Atrasado,Instabilidade na consulta de bureau/BACEN
+OPB-5024,2026-11-06,Centro-Oeste,Asa Sul BSB - Crédito PJ,Antecipação Recebíveis,4707.34,221.6,272.27,-50.67,50,Atrasado,Instabilidade na consulta de bureau/BACEN
+OPB-5025,2026-11-07,Nordeste & Norte,Pituba SSA - Crédito Pessoal,Consignado Digital,2891.27,109.29,190.69,-81.4,68,Atrasado,Divergência documental na esteira
+OPB-5026,2026-11-07,Sul & Interior,Moinhos POA - Investimentos,Cartão Black & Spread,3788.67,161.9,82.91,78.99,23,Entregue,
+OPB-5027,2026-11-07,Sul & Interior,Moinhos POA - Investimentos,Cartão Black & Spread,2831.64,135.66,46.97,88.69,21,Entregue,
+OPB-5028,2026-11-07,Sudeste Capital,Centro RJ - Câmbio,Câmbio & Remessas,7298.18,314.8,134.14,180.66,28,Entregue,
+OPB-5029,2026-11-08,Sul & Interior,Batel CWB - Alta Renda,Cartão Black & Spread,4185.49,168.46,101.94,66.52,28,Entregue,
+OPB-5030,2026-11-08,Nordeste & Norte,Pituba SSA - Crédito Pessoal,Consignado Digital,1537.4,54.85,100.2,-45.35,55,Atrasado,Fila manual de KYC e antifraude
+OPB-5031,2026-11-08,Nordeste & Norte,Batista Campos BEL - Microcrédito,Crédito Pessoal,1431.45,47.14,116.41,-69.27,56,Atrasado,Divergência documental na esteira
+OPB-5032,2026-11-08,Nordeste & Norte,Boa Viagem REC - Consignado,Consignado Digital,1321.23,54.79,93.03,-38.24,51,Atrasado,Fila manual de KYC e antifraude
+OPB-5033,2026-11-09,Nordeste & Norte,Boa Viagem REC - Consignado,Consignado Digital,2272.57,76.86,127.76,-50.9,62,Atrasado,Fila manual de KYC e antifraude
+OPB-5034,2026-11-09,Nordeste & Norte,Batista Campos BEL - Microcrédito,Microcrédito Digital,1564.7,59.98,114.0,-54.02,56,Atrasado,Divergência documental na esteira
+OPB-5035,2026-11-09,Sudeste Capital,Paulista - Private,Câmbio & Remessas,8516.17,505.69,198.12,307.57,19,Entregue,
+OPB-5036,2026-11-09,Centro-Oeste,Asa Sul BSB - Crédito PJ,Capital de Giro PJ,3256.68,134.36,194.42,-60.06,45,Atrasado,Fila manual de KYC e antifraude
+OPB-5037,2026-11-10,Centro-Oeste,Asa Sul BSB - Crédito PJ,Capital de Giro PJ,4761.8,183.08,277.75,-94.67,58,Atrasado,Fila manual de KYC e antifraude
+OPB-5038,2026-11-10,Sudeste Capital,Faria Lima - Corporate,Capital de Giro PJ,11679.88,758.12,240.11,518.01,25,Entregue,
+OPB-5039,2026-11-10,Sul & Interior,Moinhos POA - Investimentos,Capital de Giro PJ,3481.11,146.74,89.42,57.32,29,Entregue,
+OPB-5040,2026-11-10,Nordeste & Norte,Boa Viagem REC - Consignado,Consignado Digital,2695.95,88.27,176.41,-88.14,64,Atrasado,Alçada de crédito pendente de comitê
+OPB-5041,2026-11-11,Sudeste Capital,Faria Lima - Corporate,Capital de Giro PJ,5680.75,364.79,89.76,275.03,16,Entregue,
+OPB-5042,2026-11-11,Nordeste & Norte,Boa Viagem REC - Consignado,Consignado Digital,2390.07,97.46,137.21,-39.75,51,Atrasado,Alçada de crédito pendente de comitê
+OPB-5043,2026-11-11,Sudeste Capital,Faria Lima - Corporate,Capital de Giro PJ,6346.62,361.06,134.51,226.55,20,Entregue,
+OPB-5044,2026-11-11,Sudeste Capital,Paulista - Private,Câmbio & Remessas,7002.03,353.29,163.48,189.81,19,Entregue,
+OPB-5045,2026-11-12,Sudeste Capital,Paulista - Private,Câmbio & Remessas,7797.15,349.11,140.02,209.09,26,Entregue,
+OPB-5046,2026-11-12,Sudeste Capital,Centro RJ - Câmbio,Antecipação Recebíveis,5286.12,300.59,134.04,166.55,18,Entregue,
+OPB-5047,2026-11-12,Sudeste Capital,Centro RJ - Câmbio,Antecipação Recebíveis,6105.8,311.44,103.8,207.64,26,Entregue,
+OPB-5048,2026-11-12,Sudeste Capital,Faria Lima - Corporate,Antecipação Recebíveis,8294.14,395.21,153.36,241.85,15,Entregue,
+OPB-5049,2026-11-13,Sudeste Capital,Faria Lima - Corporate,Antecipação Recebíveis,7271.45,350.16,169.7,180.46,25,Entregue,
+OPB-5050,2026-11-13,Nordeste & Norte,Pituba SSA - Crédito Pessoal,Consignado Digital,2201.02,92.11,157.04,-64.93,52,Atrasado,Divergência documental na esteira

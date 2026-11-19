@@ -1,0 +1,51 @@
+ID_Pedido,Data,Regiao,Bairro,Categoria,Valor_Pedido_RS,Taxa_Plataforma_RS,Custo_Frete_RS,Margem_Contribuicao_RS,Tempo_Entrega_Min,Status,Motivo_Atraso
+PED-2001,2026-11-10,Grande Tijuca,Tijuca,Japonesa,84.00,21.00,8.50,12.50,24,Entregue,Nenhum
+PED-2002,2026-11-10,Zona Oeste,Barra da Tijuca,Hamburgueria,62.00,15.50,21.90,-6.40,68,Atrasado,Falta de entregador na região
+PED-2003,2026-11-10,Zona Sul,Botafogo,Brasileira,58.00,14.50,7.90,6.60,22,Entregue,Nenhum
+PED-2004,2026-11-10,Zona Sul,Copacabana,Pizzaria,92.00,23.00,9.20,13.80,29,Entregue,Nenhum
+PED-2005,2026-11-10,Zona Oeste,Barra da Tijuca,Italiana,76.00,19.00,23.50,-4.50,74,Atrasado,Trânsito intenso na Av. das Américas
+PED-2006,2026-11-10,Grande Tijuca,Maracanã,Brasileira,48.00,12.00,6.80,5.20,21,Entregue,Nenhum
+PED-2007,2026-11-10,Zona Oeste,Jacarepaguá,Hamburgueria,54.00,13.50,19.40,-5.90,59,Atrasado,Rota longa sem agrupamento
+PED-2008,2026-11-11,Zona Sul,Flamengo,Saudável,66.00,16.50,8.00,8.50,25,Entregue,Nenhum
+PED-2009,2026-11-11,Zona Oeste,Barra da Tijuca,Japonesa,88.00,22.00,22.80,-0.80,65,Atrasado,Tempo de preparo excedido no restaurante
+PED-2010,2026-11-11,Grande Tijuca,Tijuca,Pizzaria,78.00,19.50,8.90,10.60,28,Entregue,Nenhum
+PED-2011,2026-11-11,Centro,Centro,Brasileira,44.00,11.00,6.50,4.50,19,Entregue,Nenhum
+PED-2012,2026-11-11,Zona Oeste,Jacarepaguá,Pizzaria,70.00,17.50,20.10,-2.60,62,Atrasado,Falta de entregador na região
+PED-2013,2026-11-11,Zona Sul,Leblon,Japonesa,112.00,28.00,9.50,18.50,27,Entregue,Nenhum
+PED-2014,2026-11-11,Zona Sul,Ipanema,Saudável,74.00,18.50,9.10,9.40,26,Entregue,Nenhum
+PED-2015,2026-11-12,Zona Oeste,Barra da Tijuca,Hamburgueria,60.00,15.00,22.00,-7.00,71,Atrasado,Falta de entregador na região
+PED-2016,2026-11-12,Grande Tijuca,Vila Isabel,Brasileira,50.00,12.50,7.20,5.30,23,Entregue,Nenhum
+PED-2017,2026-11-12,Zona Sul,Botafogo,Italiana,82.00,20.50,8.40,12.10,31,Entregue,Nenhum
+PED-2018,2026-11-12,Zona Norte,Méier,Hamburgueria,52.00,13.00,9.80,3.20,35,Entregue,Nenhum
+PED-2019,2026-11-12,Zona Oeste,Barra da Tijuca,Brasileira,56.00,14.00,20.50,-6.50,64,Atrasado,Trânsito intenso na Av. das Américas
+PED-2020,2026-11-12,Zona Oeste,Jacarepaguá,Brasileira,49.00,12.25,18.90,-6.65,55,Atrasado,Rota longa sem agrupamento
+PED-2021,2026-11-13,Grande Tijuca,Tijuca,Saudável,64.00,16.00,7.50,8.50,22,Entregue,Nenhum
+PED-2022,2026-11-13,Zona Sul,Copacabana,Japonesa,96.00,24.00,9.00,15.00,30,Entregue,Nenhum
+PED-2023,2026-11-13,Zona Sul,Laranjeiras,Brasileira,55.00,13.75,7.80,5.95,24,Entregue,Nenhum
+PED-2024,2026-11-13,Zona Oeste,Barra da Tijuca,Pizzaria,80.00,20.00,24.30,-4.30,82,Atrasado,Falta de entregador na região
+PED-2025,2026-11-13,Grande Tijuca,Grajaú,Hamburgueria,58.00,14.50,7.60,6.90,26,Entregue,Nenhum
+PED-2026,2026-11-14,Centro,Centro,Saudável,46.00,11.50,6.20,5.30,20,Entregue,Nenhum
+PED-2027,2026-11-14,Zona Oeste,Jacarepaguá,Japonesa,72.00,18.00,19.80,-1.80,61,Atrasado,Falta de entregador na região
+PED-2028,2026-11-14,Zona Sul,Botafogo,Hamburgueria,64.00,16.00,8.10,7.90,25,Entregue,Nenhum
+PED-2029,2026-11-14,Grande Tijuca,Tijuca,Italiana,86.00,21.50,8.70,12.80,29,Entregue,Nenhum
+PED-2030,2026-11-14,Zona Oeste,Barra da Tijuca,Saudável,68.00,17.00,21.90,-4.90,69,Atrasado,Tempo de preparo excedido no restaurante
+PED-2031,2026-11-15,Zona Sul,Gávea,Japonesa,98.00,24.50,8.90,15.60,26,Entregue,Nenhum
+PED-2032,2026-11-15,Zona Oeste,Barra da Tijuca,Hamburgueria,64.00,16.00,22.40,-6.40,73,Atrasado,Falta de entregador na região
+PED-2033,2026-11-15,Grande Tijuca,Tijuca,Brasileira,54.00,13.50,7.40,6.10,22,Entregue,Nenhum
+PED-2034,2026-11-15,Zona Norte,Madureira,Brasileira,45.00,11.25,9.50,1.75,33,Entregue,Nenhum
+PED-2035,2026-11-15,Zona Oeste,Recreio dos Bandeirantes,Pizzaria,74.00,18.50,23.80,-5.30,76,Atrasado,Rota longa sem agrupamento
+PED-2036,2026-11-15,Zona Sul,Ipanema,Italiana,104.00,26.00,9.30,16.70,28,Entregue,Nenhum
+PED-2037,2026-11-15,Centro,Lapa,Hamburgueria,52.00,13.00,6.90,6.10,21,Entregue,Nenhum
+PED-2038,2026-11-16,Zona Oeste,Jacarepaguá,Hamburgueria,58.00,14.50,19.70,-5.20,63,Atrasado,Falta de entregador na região
+PED-2039,2026-11-16,Zona Sul,Copacabana,Brasileira,60.00,15.00,8.20,6.80,24,Entregue,Nenhum
+PED-2040,2026-11-16,Grande Tijuca,Andaraí,Pizzaria,72.00,18.00,8.10,9.90,27,Entregue,Nenhum
+PED-2041,2026-11-16,Zona Oeste,Barra da Tijuca,Japonesa,84.00,21.00,24.10,-3.10,79,Atrasado,Trânsito intenso na Av. das Américas
+PED-2042,2026-11-16,Zona Norte,Ilha do Governador,Pizzaria,68.00,17.00,18.60,-1.60,58,Atrasado,Rota longa sem agrupamento
+PED-2043,2026-11-16,Zona Sul,Botafogo,Saudável,70.00,17.50,8.00,9.50,23,Entregue,Nenhum
+PED-2044,2026-11-16,Grande Tijuca,Vila Isabel,Japonesa,80.00,20.00,8.60,11.40,26,Entregue,Nenhum
+PED-2045,2026-11-17,Zona Oeste,Recreio dos Bandeirantes,Hamburgueria,62.00,15.50,22.90,-7.40,71,Atrasado,Falta de entregador na região
+PED-2046,2026-11-17,Zona Sul,Leblon,Italiana,116.00,29.00,9.60,19.40,29,Entregue,Nenhum
+PED-2047,2026-11-17,Centro,Centro,Japonesa,76.00,19.00,7.10,11.90,22,Entregue,Nenhum
+PED-2048,2026-11-17,Zona Oeste,Jacarepaguá,Italiana,66.00,16.50,20.40,-3.90,64,Atrasado,Tempo de preparo excedido no restaurante
+PED-2049,2026-11-17,Zona Norte,Méier,Brasileira,48.00,12.00,9.20,2.80,31,Entregue,Nenhum
+PED-2050,2026-11-17,Zona Sul,Flamengo,Pizzaria,86.00,21.50,8.50,13.00,27,Entregue,Nenhum
