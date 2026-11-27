@@ -1,70 +1,73 @@
-export interface Pedido {
-  ID_Pedido: string;
-  Data: string;
-  Regiao: string;
-  Bairro: string;
-  Categoria: string;
-  Valor_Pedido_RS: number;
-  Taxa_Plataforma_RS: number;
-  Custo_Frete_RS: number;
-  Margem_Contribuicao_RS: number;
-  Tempo_Entrega_Min: number;
-  Status: string;
-  Motivo_Atraso: string;
-}
+export type DataRow = Record<string, string | number>;
+export type Pedido = DataRow;
 
-// 50 realistic Rio de Janeiro food-delivery orders.
-// Zona Oeste (Barra, Jacarepaguá, Recreio) concentrates delays >55 min and negative contribution margin.
-// Zona Sul, Grande Tijuca and Centro keep positive margin and deliveries <=35 min.
-export const sampleDataRJ: Pedido[] = [
-  { ID_Pedido: "PED-0001", Data: "2026-11-02", Regiao: "Zona Sul", Bairro: "Copacabana", Categoria: "Lanches", Valor_Pedido_RS: 42.9, Taxa_Plataforma_RS: 6.0, Custo_Frete_RS: 7.5, Margem_Contribuicao_RS: 12.4, Tempo_Entrega_Min: 28, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0002", Data: "2026-11-02", Regiao: "Zona Sul", Bairro: "Ipanema", Categoria: "Japonesa", Valor_Pedido_RS: 89.0, Taxa_Plataforma_RS: 11.0, Custo_Frete_RS: 9.0, Margem_Contribuicao_RS: 22.5, Tempo_Entrega_Min: 31, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0003", Data: "2026-11-02", Regiao: "Zona Oeste", Bairro: "Barra da Tijuca", Categoria: "Pizza", Valor_Pedido_RS: 68.5, Taxa_Plataforma_RS: 8.0, Custo_Frete_RS: 18.0, Margem_Contribuicao_RS: -6.5, Tempo_Entrega_Min: 62, Status: "Atrasado", Motivo_Atraso: "Trânsito intenso" },
-  { ID_Pedido: "PED-0004", Data: "2026-11-02", Regiao: "Zona Sul", Bairro: "Leblon", Categoria: "Italiana", Valor_Pedido_RS: 95.0, Taxa_Plataforma_RS: 12.0, Custo_Frete_RS: 8.5, Margem_Contribuicao_RS: 26.0, Tempo_Entrega_Min: 25, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0005", Data: "2026-11-02", Regiao: "Grande Tijuca", Bairro: "Tijuca", Categoria: "Brasileira", Valor_Pedido_RS: 54.0, Taxa_Plataforma_RS: 7.0, Custo_Frete_RS: 7.0, Margem_Contribuicao_RS: 14.5, Tempo_Entrega_Min: 33, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0006", Data: "2026-11-03", Regiao: "Zona Oeste", Bairro: "Jacarepaguá", Categoria: "Lanches", Valor_Pedido_RS: 38.0, Taxa_Plataforma_RS: 5.0, Custo_Frete_RS: 16.5, Margem_Contribuicao_RS: -8.0, Tempo_Entrega_Min: 58, Status: "Atrasado", Motivo_Atraso: "Entregador perdido" },
-  { ID_Pedido: "PED-0007", Data: "2026-11-03", Regiao: "Centro", Bairro: "Centro", Categoria: "Saudável", Valor_Pedido_RS: 47.5, Taxa_Plataforma_RS: 6.5, Custo_Frete_RS: 6.5, Margem_Contribuicao_RS: 13.0, Tempo_Entrega_Min: 22, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0008", Data: "2026-11-03", Regiao: "Zona Sul", Bairro: "Botafogo", Categoria: "Mexicana", Valor_Pedido_RS: 61.0, Taxa_Plataforma_RS: 8.0, Custo_Frete_RS: 8.0, Margem_Contribuicao_RS: 16.5, Tempo_Entrega_Min: 30, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0009", Data: "2026-11-03", Regiao: "Zona Oeste", Bairro: "Recreio dos Bandeirantes", Categoria: "Pizza", Valor_Pedido_RS: 72.0, Taxa_Plataforma_RS: 9.0, Custo_Frete_RS: 19.0, Margem_Contribuicao_RS: -5.0, Tempo_Entrega_Min: 67, Status: "Atrasado", Motivo_Atraso: "Chuva forte" },
-  { ID_Pedido: "PED-0010", Data: "2026-11-03", Regiao: "Grande Tijuca", Bairro: "Vila Isabel", Categoria: "Japonesa", Valor_Pedido_RS: 83.0, Taxa_Plataforma_RS: 10.0, Custo_Frete_RS: 8.0, Margem_Contribuicao_RS: 21.0, Tempo_Entrega_Min: 34, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0011", Data: "2026-11-04", Regiao: "Zona Sul", Bairro: "Copacabana", Categoria: "Italiana", Valor_Pedido_RS: 58.5, Taxa_Plataforma_RS: 7.5, Custo_Frete_RS: 7.5, Margem_Contribuicao_RS: 15.5, Tempo_Entrega_Min: 27, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0012", Data: "2026-11-04", Regiao: "Zona Oeste", Bairro: "Barra da Tijuca", Categoria: "Saudável", Valor_Pedido_RS: 44.0, Taxa_Plataforma_RS: 5.5, Custo_Frete_RS: 17.5, Margem_Contribuicao_RS: -9.5, Tempo_Entrega_Min: 64, Status: "Atrasado", Motivo_Atraso: "Restaurante demorou" },
-  { ID_Pedido: "PED-0013", Data: "2026-11-04", Regiao: "Zona Sul", Bairro: "Ipanema", Categoria: "Brasileira", Valor_Pedido_RS: 66.0, Taxa_Plataforma_RS: 8.5, Custo_Frete_RS: 8.5, Margem_Contribuicao_RS: 17.5, Tempo_Entrega_Min: 29, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0014", Data: "2026-11-04", Regiao: "Centro", Bairro: "Centro", Categoria: "Lanches", Valor_Pedido_RS: 35.0, Taxa_Plataforma_RS: 4.5, Custo_Frete_RS: 6.0, Margem_Contribuicao_RS: 9.5, Tempo_Entrega_Min: 20, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0015", Data: "2026-11-04", Regiao: "Zona Oeste", Bairro: "Jacarepaguá", Categoria: "Japonesa", Valor_Pedido_RS: 91.0, Taxa_Plataforma_RS: 11.0, Custo_Frete_RS: 20.0, Margem_Contribuicao_RS: -4.0, Tempo_Entrega_Min: 71, Status: "Atrasado", Motivo_Atraso: "Trânsito intenso" },
-  { ID_Pedido: "PED-0016", Data: "2026-11-05", Regiao: "Zona Sul", Bairro: "Leblon", Categoria: "Mexicana", Valor_Pedido_RS: 73.0, Taxa_Plataforma_RS: 9.5, Custo_Frete_RS: 8.0, Margem_Contribuicao_RS: 19.5, Tempo_Entrega_Min: 26, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0017", Data: "2026-11-05", Regiao: "Grande Tijuca", Bairro: "Tijuca", Categoria: "Pizza", Valor_Pedido_RS: 64.0, Taxa_Plataforma_RS: 8.0, Custo_Frete_RS: 7.5, Margem_Contribuicao_RS: 16.5, Tempo_Entrega_Min: 32, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0018", Data: "2026-11-05", Regiao: "Zona Oeste", Bairro: "Recreio dos Bandeirantes", Categoria: "Lanches", Valor_Pedido_RS: 41.0, Taxa_Plataforma_RS: 5.0, Custo_Frete_RS: 18.5, Margem_Contribuicao_RS: -7.5, Tempo_Entrega_Min: 60, Status: "Atrasado", Motivo_Atraso: "Chuva forte" },
-  { ID_Pedido: "PED-0019", Data: "2026-11-05", Regiao: "Zona Sul", Bairro: "Botafogo", Categoria: "Italiana", Valor_Pedido_RS: 69.5, Taxa_Plataforma_RS: 9.0, Custo_Frete_RS: 8.0, Margem_Contribuicao_RS: 18.0, Tempo_Entrega_Min: 31, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0020", Data: "2026-11-05", Regiao: "Centro", Bairro: "Centro", Categoria: "Japonesa", Valor_Pedido_RS: 78.0, Taxa_Plataforma_RS: 10.0, Custo_Frete_RS: 7.0, Margem_Contribuicao_RS: 21.0, Tempo_Entrega_Min: 24, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0021", Data: "2026-11-06", Regiao: "Zona Oeste", Bairro: "Barra da Tijuca", Categoria: "Brasileira", Valor_Pedido_RS: 52.0, Taxa_Plataforma_RS: 6.5, Custo_Frete_RS: 17.0, Margem_Contribuicao_RS: -6.0, Tempo_Entrega_Min: 59, Status: "Atrasado", Motivo_Atraso: "Entregador perdido" },
-  { ID_Pedido: "PED-0022", Data: "2026-11-06", Regiao: "Zona Sul", Bairro: "Ipanema", Categoria: "Saudável", Valor_Pedido_RS: 46.5, Taxa_Plataforma_RS: 6.0, Custo_Frete_RS: 7.5, Margem_Contribuicao_RS: 12.5, Tempo_Entrega_Min: 28, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0023", Data: "2026-11-06", Regiao: "Grande Tijuca", Bairro: "Vila Isabel", Categoria: "Lanches", Valor_Pedido_RS: 39.0, Taxa_Plataforma_RS: 5.0, Custo_Frete_RS: 7.0, Margem_Contribuicao_RS: 10.5, Tempo_Entrega_Min: 35, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0024", Data: "2026-11-06", Regiao: "Zona Oeste", Bairro: "Jacarepaguá", Categoria: "Pizza", Valor_Pedido_RS: 75.0, Taxa_Plataforma_RS: 9.0, Custo_Frete_RS: 19.5, Margem_Contribuicao_RS: -5.5, Tempo_Entrega_Min: 66, Status: "Atrasado", Motivo_Atraso: "Trânsito intenso" },
-  { ID_Pedido: "PED-0025", Data: "2026-11-06", Regiao: "Zona Sul", Bairro: "Copacabana", Categoria: "Mexicana", Valor_Pedido_RS: 57.0, Taxa_Plataforma_RS: 7.5, Custo_Frete_RS: 7.5, Margem_Contribuicao_RS: 15.0, Tempo_Entrega_Min: 30, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0026", Data: "2026-11-07", Regiao: "Zona Sul", Bairro: "Leblon", Categoria: "Japonesa", Valor_Pedido_RS: 88.0, Taxa_Plataforma_RS: 11.0, Custo_Frete_RS: 8.5, Margem_Contribuicao_RS: 23.0, Tempo_Entrega_Min: 25, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0027", Data: "2026-11-07", Regiao: "Zona Oeste", Bairro: "Recreio dos Bandeirantes", Categoria: "Italiana", Valor_Pedido_RS: 67.0, Taxa_Plataforma_RS: 8.5, Custo_Frete_RS: 19.0, Margem_Contribuicao_RS: -7.0, Tempo_Entrega_Min: 63, Status: "Atrasado", Motivo_Atraso: "Restaurante demorou" },
-  { ID_Pedido: "PED-0028", Data: "2026-11-07", Regiao: "Centro", Bairro: "Centro", Categoria: "Brasileira", Valor_Pedido_RS: 49.0, Taxa_Plataforma_RS: 6.5, Custo_Frete_RS: 6.5, Margem_Contribuicao_RS: 13.5, Tempo_Entrega_Min: 21, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0029", Data: "2026-11-07", Regiao: "Zona Sul", Bairro: "Botafogo", Categoria: "Pizza", Valor_Pedido_RS: 62.0, Taxa_Plataforma_RS: 8.0, Custo_Frete_RS: 8.0, Margem_Contribuicao_RS: 16.0, Tempo_Entrega_Min: 33, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0030", Data: "2026-11-07", Regiao: "Grande Tijuca", Bairro: "Tijuca", Categoria: "Saudável", Valor_Pedido_RS: 43.5, Taxa_Plataforma_RS: 5.5, Custo_Frete_RS: 7.0, Margem_Contribuicao_RS: 11.5, Tempo_Entrega_Min: 34, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0031", Data: "2026-11-08", Regiao: "Zona Oeste", Bairro: "Barra da Tijuca", Categoria: "Japonesa", Valor_Pedido_RS: 84.0, Taxa_Plataforma_RS: 10.5, Custo_Frete_RS: 18.5, Margem_Contribuicao_RS: -4.5, Tempo_Entrega_Min: 61, Status: "Atrasado", Motivo_Atraso: "Chuva forte" },
-  { ID_Pedido: "PED-0032", Data: "2026-11-08", Regiao: "Zona Sul", Bairro: "Ipanema", Categoria: "Lanches", Valor_Pedido_RS: 36.5, Taxa_Plataforma_RS: 4.5, Custo_Frete_RS: 7.0, Margem_Contribuicao_RS: 9.0, Tempo_Entrega_Min: 27, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0033", Data: "2026-11-08", Regiao: "Zona Sul", Bairro: "Copacabana", Categoria: "Italiana", Valor_Pedido_RS: 59.0, Taxa_Plataforma_RS: 7.5, Custo_Frete_RS: 7.5, Margem_Contribuicao_RS: 15.5, Tempo_Entrega_Min: 29, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0034", Data: "2026-11-08", Regiao: "Zona Oeste", Bairro: "Jacarepaguá", Categoria: "Mexicana", Valor_Pedido_RS: 65.0, Taxa_Plataforma_RS: 8.0, Custo_Frete_RS: 18.0, Margem_Contribuicao_RS: -6.0, Tempo_Entrega_Min: 69, Status: "Atrasado", Motivo_Atraso: "Entregador perdido" },
-  { ID_Pedido: "PED-0035", Data: "2026-11-08", Regiao: "Centro", Bairro: "Centro", Categoria: "Japonesa", Valor_Pedido_RS: 81.0, Taxa_Plataforma_RS: 10.0, Custo_Frete_RS: 7.0, Margem_Contribuicao_RS: 22.0, Tempo_Entrega_Min: 23, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0036", Data: "2026-11-09", Regiao: "Zona Sul", Bairro: "Leblon", Categoria: "Brasileira", Valor_Pedido_RS: 71.0, Taxa_Plataforma_RS: 9.0, Custo_Frete_RS: 8.0, Margem_Contribuicao_RS: 19.0, Tempo_Entrega_Min: 26, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0037", Data: "2026-11-09", Regiao: "Zona Oeste", Bairro: "Recreio dos Bandeirantes", Categoria: "Saudável", Valor_Pedido_RS: 45.0, Taxa_Plataforma_RS: 5.5, Custo_Frete_RS: 18.5, Margem_Contribuicao_RS: -8.5, Tempo_Entrega_Min: 65, Status: "Atrasado", Motivo_Atraso: "Trânsito intenso" },
-  { ID_Pedido: "PED-0038", Data: "2026-11-09", Regiao: "Grande Tijuca", Bairro: "Vila Isabel", Categoria: "Pizza", Valor_Pedido_RS: 63.0, Taxa_Plataforma_RS: 8.0, Custo_Frete_RS: 7.5, Margem_Contribuicao_RS: 16.5, Tempo_Entrega_Min: 35, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0039", Data: "2026-11-09", Regiao: "Zona Sul", Bairro: "Botafogo", Categoria: "Japonesa", Valor_Pedido_RS: 76.0, Taxa_Plataforma_RS: 9.5, Custo_Frete_RS: 8.0, Margem_Contribuicao_RS: 20.0, Tempo_Entrega_Min: 32, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0040", Data: "2026-11-09", Regiao: "Zona Sul", Bairro: "Ipanema", Categoria: "Mexicana", Valor_Pedido_RS: 53.0, Taxa_Plataforma_RS: 7.0, Custo_Frete_RS: 7.5, Margem_Contribuicao_RS: 14.0, Tempo_Entrega_Min: 30, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0041", Data: "2026-11-10", Regiao: "Zona Oeste", Bairro: "Barra da Tijuca", Categoria: "Lanches", Valor_Pedido_RS: 37.0, Taxa_Plataforma_RS: 4.5, Custo_Frete_RS: 17.5, Margem_Contribuicao_RS: -9.0, Tempo_Entrega_Min: 60, Status: "Atrasado", Motivo_Atraso: "Restaurante demorou" },
-  { ID_Pedido: "PED-0042", Data: "2026-11-10", Regiao: "Centro", Bairro: "Centro", Categoria: "Italiana", Valor_Pedido_RS: 55.0, Taxa_Plataforma_RS: 7.0, Custo_Frete_RS: 6.5, Margem_Contribuicao_RS: 14.5, Tempo_Entrega_Min: 22, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0043", Data: "2026-11-10", Regiao: "Zona Sul", Bairro: "Copacabana", Categoria: "Japonesa", Valor_Pedido_RS: 82.0, Taxa_Plataforma_RS: 10.0, Custo_Frete_RS: 7.5, Margem_Contribuicao_RS: 21.5, Tempo_Entrega_Min: 28, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0044", Data: "2026-11-10", Regiao: "Zona Oeste", Bairro: "Jacarepaguá", Categoria: "Italiana", Valor_Pedido_RS: 70.0, Taxa_Plataforma_RS: 8.5, Custo_Frete_RS: 19.0, Margem_Contribuicao_RS: -5.5, Tempo_Entrega_Min: 68, Status: "Atrasado", Motivo_Atraso: "Chuva forte" },
-  { ID_Pedido: "PED-0045", Data: "2026-11-10", Regiao: "Grande Tijuca", Bairro: "Tijuca", Categoria: "Mexicana", Valor_Pedido_RS: 60.0, Taxa_Plataforma_RS: 7.5, Custo_Frete_RS: 7.0, Margem_Contribuicao_RS: 15.5, Tempo_Entrega_Min: 33, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0046", Data: "2026-11-11", Regiao: "Zona Sul", Bairro: "Leblon", Categoria: "Saudável", Valor_Pedido_RS: 48.0, Taxa_Plataforma_RS: 6.0, Custo_Frete_RS: 8.0, Margem_Contribuicao_RS: 13.0, Tempo_Entrega_Min: 25, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0047", Data: "2026-11-11", Regiao: "Zona Oeste", Bairro: "Recreio dos Bandeirantes", Categoria: "Brasileira", Valor_Pedido_RS: 56.0, Taxa_Plataforma_RS: 7.0, Custo_Frete_RS: 18.0, Margem_Contribuicao_RS: -6.5, Tempo_Entrega_Min: 62, Status: "Atrasado", Motivo_Atraso: "Trânsito intenso" },
-  { ID_Pedido: "PED-0048", Data: "2026-11-11", Regiao: "Zona Sul", Bairro: "Botafogo", Categoria: "Brasileira", Valor_Pedido_RS: 50.0, Taxa_Plataforma_RS: 6.5, Custo_Frete_RS: 8.0, Margem_Contribuicao_RS: 13.5, Tempo_Entrega_Min: 31, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0049", Data: "2026-11-11", Regiao: "Centro", Bairro: "Centro", Categoria: "Lanches", Valor_Pedido_RS: 33.0, Taxa_Plataforma_RS: 4.0, Custo_Frete_RS: 6.0, Margem_Contribuicao_RS: 8.5, Tempo_Entrega_Min: 19, Status: "Entregue", Motivo_Atraso: "" },
-  { ID_Pedido: "PED-0050", Data: "2026-11-11", Regiao: "Zona Oeste", Bairro: "Barra da Tijuca", Categoria: "Pizza", Valor_Pedido_RS: 74.0, Taxa_Plataforma_RS: 9.0, Custo_Frete_RS: 18.5, Margem_Contribuicao_RS: -5.0, Tempo_Entrega_Min: 64, Status: "Atrasado", Motivo_Atraso: "Entregador perdido" },
+const RAW_SPORTS_ROWS: Array<[string, string, string, string, string, string, number, number, number, number, number, string, string]> = [
+  ["TR-001", "2026-10-03", "Premier League", "Arsenal x Liverpool", "YouTube", "Jogo Ao Vivo", 780000, 2650000, 47, 192000, 68.4, "Concluida", "Nenhuma"],
+  ["TR-002", "2026-10-03", "Premier League", "Arsenal x Liverpool", "Twitch", "Pre e Pos-Jogo", 95000, 310000, 32, 64000, 58.1, "Concluida", "Nenhuma"],
+  ["TR-003", "2026-10-04", "Brasileirao", "Flamengo x Palmeiras", "YouTube", "Jogo Ao Vivo", 1920000, 6750000, 56, 448000, 75.8, "Concluida", "Nenhuma"],
+  ["TR-004", "2026-10-04", "Brasileirao", "Flamengo x Palmeiras", "YouTube", "Cobertura de Estadio", 410000, 1420000, 38, 115000, 64.0, "Concluida", "Nenhuma"],
+  ["TR-005", "2026-10-04", "NFL", "Chiefs x Ravens", "YouTube", "Jogo Ao Vivo", 465000, 1740000, 51, 158000, 69.2, "Concluida", "Nenhuma"],
+  ["TR-006", "2026-10-04", "Brasileirao", "Botafogo x Fluminense", "Twitch", "Jogo Ao Vivo", 230000, 810000, 53, 205000, 72.1, "Concluida", "Nenhuma"],
+  ["TR-007", "2026-10-07", "Copa do Brasil", "Corinthians x Sao Paulo", "YouTube", "Jogo Ao Vivo", 1740000, 6120000, 54, 410000, 73.9, "Concluida", "Nenhuma"],
+  ["TR-008", "2026-10-07", "Copa do Brasil", "Corinthians x Sao Paulo", "TikTok Live", "Cortes e Highlights", 145000, 980000, 14, 52000, 49.5, "Concluida", "Nenhuma"],
+  ["TR-009", "2026-10-08", "Champions League", "Real Madrid x Bayern", "YouTube", "Jogo Ao Vivo", 1280000, 4450000, 50, 302000, 71.4, "Concluida", "Nenhuma"],
+  ["TR-010", "2026-10-08", "Champions League", "Real Madrid x Bayern", "Twitch", "Pre e Pos-Jogo", 112000, 390000, 35, 78000, 60.2, "Concluida", "Nenhuma"],
+  ["TR-011", "2026-10-10", "NBB", "Franca x Flamengo", "YouTube", "Jogo Ao Vivo", 142000, 490000, 27, 39000, 43.2, "Alerta_Tecnico", "Queda de bitrate no encoder"],
+  ["TR-012", "2026-10-11", "Brasileirao", "Gremio x Internacional", "YouTube", "Jogo Ao Vivo", 1350000, 4820000, 52, 334000, 72.0, "Concluida", "Nenhuma"],
+  ["TR-013", "2026-10-11", "NFL", "49ers x Cowboys", "YouTube", "Jogo Ao Vivo", 520000, 1910000, 52, 174000, 70.1, "Concluida", "Nenhuma"],
+  ["TR-014", "2026-10-11", "NFL", "49ers x Cowboys", "TikTok Live", "Cortes e Highlights", 88000, 610000, 12, 31000, 46.8, "Concluida", "Nenhuma"],
+  ["TR-015", "2026-10-14", "Copa do Brasil", "Atletico-MG x Vasco", "YouTube", "Jogo Ao Vivo", 1410000, 5040000, 51, 328000, 71.8, "Concluida", "Nenhuma"],
+  ["TR-016", "2026-10-14", "Copa do Brasil", "Atletico-MG x Vasco", "YouTube", "Pre e Pos-Jogo", 320000, 1120000, 34, 89000, 61.5, "Concluida", "Nenhuma"],
+  ["TR-017", "2026-10-17", "Premier League", "Manchester City x Chelsea", "Prime Video", "Jogo Ao Vivo", 690000, 2380000, 48, 145000, 67.3, "Concluida", "Nenhuma"],
+  ["TR-018", "2026-10-17", "NBB", "Paulistano x Minas", "Twitch", "Jogo Ao Vivo", 68000, 230000, 24, 28000, 41.0, "Alerta_Tecnico", "Atraso na sincronizacao de audio"],
+  ["TR-019", "2026-10-18", "Brasileirao", "Cruzeiro x Bahia", "YouTube", "Jogo Ao Vivo", 810000, 2890000, 29, 154000, 44.6, "Alerta_Tecnico", "Instabilidade no sinal satelital"],
+  ["TR-020", "2026-10-18", "Brasileirao", "Santos x Sao Paulo", "YouTube", "Jogo Ao Vivo", 1490000, 5310000, 53, 368000, 73.1, "Concluida", "Nenhuma"],
+  ["TR-021", "2026-10-21", "Champions League", "Barcelona x PSG", "YouTube", "Jogo Ao Vivo", 1460000, 5180000, 52, 349000, 72.7, "Concluida", "Nenhuma"],
+  ["TR-022", "2026-10-21", "Champions League", "Barcelona x PSG", "TikTok Live", "Cortes e Highlights", 162000, 1140000, 15, 61000, 51.2, "Concluida", "Nenhuma"],
+  ["TR-023", "2026-10-24", "Premier League", "Tottenham x Manchester United", "YouTube", "Jogo Ao Vivo", 740000, 2590000, 46, 181000, 66.9, "Concluida", "Nenhuma"],
+  ["TR-024", "2026-10-24", "NBB", "Bauru x Pinheiros", "YouTube", "Jogo Ao Vivo", 94000, 320000, 25, 24000, 42.5, "Alerta_Tecnico", "Falha na grafia ao vivo"],
+  ["TR-025", "2026-10-25", "Brasileirao", "Palmeiras x Athletico-PR", "YouTube", "Jogo Ao Vivo", 1190000, 4210000, 49, 276000, 69.8, "Concluida", "Nenhuma"],
+  ["TR-026", "2026-10-25", "NFL", "Eagles x Lions", "Twitch", "Jogo Ao Vivo", 285000, 1020000, 49, 132000, 68.0, "Concluida", "Nenhuma"],
+  ["TR-027", "2026-10-28", "Copa do Brasil", "Flamengo x Corinthians", "YouTube", "Jogo Ao Vivo", 2240000, 8150000, 59, 545000, 77.2, "Concluida", "Nenhuma"],
+  ["TR-028", "2026-10-28", "Copa do Brasil", "Flamengo x Corinthians", "YouTube", "Cobertura de Estadio", 530000, 1890000, 41, 148000, 65.4, "Concluida", "Nenhuma"],
+  ["TR-029", "2026-10-31", "Premier League", "Liverpool x Chelsea", "Prime Video", "Jogo Ao Vivo", 760000, 2680000, 49, 169000, 68.7, "Concluida", "Nenhuma"],
+  ["TR-030", "2026-11-01", "Brasileirao", "Fluminense x Vasco", "YouTube", "Jogo Ao Vivo", 920000, 3240000, 28, 162000, 43.9, "Alerta_Tecnico", "Queda de bitrate no encoder"],
+  ["TR-031", "2026-11-01", "NFL", "Bills x Dolphins", "YouTube", "Jogo Ao Vivo", 480000, 1780000, 50, 161000, 69.0, "Concluida", "Nenhuma"],
+  ["TR-032", "2026-11-04", "Champions League", "Liverpool x Inter de Milao", "YouTube", "Jogo Ao Vivo", 1180000, 4120000, 49, 279000, 70.3, "Concluida", "Nenhuma"],
+  ["TR-033", "2026-11-04", "Champions League", "Bayern x Arsenal", "Twitch", "Jogo Ao Vivo", 310000, 1090000, 47, 144000, 67.5, "Concluida", "Nenhuma"],
+  ["TR-034", "2026-11-07", "Premier League", "Aston Villa x Newcastle", "YouTube", "Jogo Ao Vivo", 540000, 1890000, 44, 128000, 64.1, "Concluida", "Nenhuma"],
+  ["TR-035", "2026-11-07", "NBB", "Flamengo x Sao Paulo", "YouTube", "Jogo Ao Vivo", 195000, 670000, 38, 62000, 57.4, "Concluida", "Nenhuma"],
+  ["TR-036", "2026-11-08", "Brasileirao", "Corinthians x Cruzeiro", "YouTube", "Jogo Ao Vivo", 1390000, 4950000, 51, 342000, 71.6, "Concluida", "Nenhuma"],
+  ["TR-037", "2026-11-08", "Brasileirao", "Corinthians x Cruzeiro", "TikTok Live", "Cortes e Highlights", 178000, 1250000, 16, 68000, 52.0, "Concluida", "Nenhuma"],
+  ["TR-038", "2026-11-11", "Copa do Brasil", "Final - Jogo de Ida", "YouTube", "Jogo Ao Vivo", 2560000, 9180000, 62, 640000, 78.5, "Concluida", "Nenhuma"],
+  ["TR-039", "2026-11-11", "Copa do Brasil", "Final - Jogo de Ida", "YouTube", "Pre e Pos-Jogo", 640000, 2240000, 43, 185000, 66.8, "Concluida", "Nenhuma"],
+  ["TR-040", "2026-11-14", "Premier League", "Manchester City x Arsenal", "YouTube", "Jogo Ao Vivo", 980000, 3490000, 51, 248000, 71.0, "Concluida", "Nenhuma"],
+  ["TR-041", "2026-11-15", "NFL", "Packers x Bears", "YouTube", "Jogo Ao Vivo", 510000, 1860000, 50, 169000, 69.4, "Concluida", "Nenhuma"],
+  ["TR-042", "2026-11-15", "NBB", "Minas x Franca", "Twitch", "Jogo Ao Vivo", 82000, 280000, 23, 31000, 40.8, "Alerta_Tecnico", "Instabilidade no sinal satelital"],
+  ["TR-043", "2026-11-18", "Copa do Brasil", "Final - Jogo de Volta", "YouTube", "Jogo Ao Vivo", 2890000, 10240000, 65, 745000, 80.1, "Concluida", "Nenhuma"],
+  ["TR-044", "2026-11-18", "Copa do Brasil", "Final - Jogo de Volta", "YouTube", "Cobertura de Estadio", 720000, 2560000, 46, 210000, 68.9, "Concluida", "Nenhuma"],
+  ["TR-045", "2026-11-18", "Copa do Brasil", "Final - Jogo de Volta", "TikTok Live", "Cortes e Highlights", 245000, 1780000, 17, 94000, 54.3, "Concluida", "Nenhuma"],
+  ["TR-046", "2026-11-21", "Premier League", "Chelsea x Tottenham", "Prime Video", "Jogo Ao Vivo", 670000, 2310000, 47, 152000, 66.2, "Concluida", "Nenhuma"],
+  ["TR-047", "2026-11-22", "Brasileirao", "Flamengo x Sao Paulo", "YouTube", "Jogo Ao Vivo", 1810000, 6480000, 55, 432000, 74.9, "Concluida", "Nenhuma"],
+  ["TR-048", "2026-11-22", "Brasileirao", "Palmeiras x Botafogo", "YouTube", "Jogo Ao Vivo", 1680000, 5990000, 54, 405000, 74.1, "Concluida", "Nenhuma"],
+  ["TR-049", "2026-11-24", "Champions League", "Real Madrid x Manchester City", "YouTube", "Jogo Ao Vivo", 1620000, 5740000, 53, 398000, 73.6, "Concluida", "Nenhuma"],
+  ["TR-050", "2026-11-25", "Champions League", "PSG x Liverpool", "YouTube", "Jogo Ao Vivo", 1390000, 4910000, 51, 336000, 71.9, "Concluida", "Nenhuma"],
 ];
+
+export const sampleDataSports: DataRow[] = RAW_SPORTS_ROWS.map((r) => ({
+  ID_Transmissao: r[0],
+  Data: r[1],
+  Competicao: r[2],
+  Evento: r[3],
+  Plataforma: r[4],
+  Formato: r[5],
+  Pico_Simultaneo: r[6],
+  Visualizacoes_Totais: r[7],
+  Tempo_Medio_Min: r[8],
+  Mensagens_Chat: r[9],
+  Taxa_Retencao_Pct: r[10],
+  Status: r[11],
+  Ocorrencia: r[12],
+}));
+
+export const sampleDataRJ = sampleDataSports;

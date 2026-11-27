@@ -1,12 +1,12 @@
 import { useRef, useState } from "react";
 import { BrainCircuit, Database, Upload, KeyRound, Save, Check, ShieldCheck } from "lucide-react";
 import Papa from "papaparse";
-import type { Pedido } from "@/data/sampleData";
-import { normalizePedido } from "@/lib/stats";
+import type { DataRow } from "@/data/sampleData";
+import { normalizeRow } from "@/lib/stats";
 
 interface Props {
   onLoadSample: () => void;
-  onLoadCsv: (pedidos: Pedido[], fileName: string) => void;
+  onLoadCsv: (rows: DataRow[], fileName: string) => void;
 }
 
 export default function Header({ onLoadSample, onLoadCsv }: Props) {
@@ -26,9 +26,14 @@ export default function Header({ onLoadSample, onLoadCsv }: Props) {
     Papa.parse<Record<string, unknown>>(file, {
       header: true,
       skipEmptyLines: true,
+      delimiter: "",
       complete: (res) => {
-        const pedidos = res.data.map(normalizePedido).filter((p) => p.ID_Pedido || p.Bairro);
-        onLoadCsv(pedidos, file.name);
+        const cleaned = res.data
+          .map(normalizeRow)
+          .filter((row) => Object.values(row).some((val) => String(val ?? "").trim() !== ""));
+        if (cleaned.length > 0) {
+          onLoadCsv(cleaned, file.name);
+        }
       },
     });
   };
@@ -36,17 +41,20 @@ export default function Header({ onLoadSample, onLoadCsv }: Props) {
   const handleLoadOfficialSample = async () => {
     setLoadingSample(true);
     try {
-      const response = await fetch("/planejamento_ops_rj.csv");
+      const response = await fetch("/transmissoes_esportivas.csv");
       if (!response.ok) throw new Error("CSV oficial não encontrado em /public");
       const csvText = await response.text();
 
       Papa.parse<Record<string, unknown>>(csvText, {
         header: true,
         skipEmptyLines: true,
+        delimiter: "",
         complete: (res) => {
-          const pedidos = res.data.map(normalizePedido).filter((p) => p.ID_Pedido || p.Bairro);
-          if (pedidos.length > 0) {
-            onLoadCsv(pedidos, "planejamento_ops_rj.csv (50 pedidos)");
+          const cleaned = res.data
+            .map(normalizeRow)
+            .filter((row) => Object.values(row).some((val) => String(val ?? "").trim() !== ""));
+          if (cleaned.length > 0) {
+            onLoadCsv(cleaned, "transmissoes_esportivas.csv (50 transmissões)");
           } else {
             onLoadSample();
           }
@@ -75,7 +83,7 @@ export default function Header({ onLoadSample, onLoadCsv }: Props) {
               PlanOps <span className="text-[#EA1D2C]">AI</span>
             </h1>
             <p className="text-xs text-gray-500 leading-tight">
-              Planejamento Estratégico & Inteligência Operacional — Talk to your CSV
+              Inteligência Operacional & Análise de Dados com IA — Talk to your CSV
             </p>
           </div>
         </div>
@@ -120,7 +128,7 @@ export default function Header({ onLoadSample, onLoadCsv }: Props) {
             className="flex items-center gap-2 text-sm bg-gray-900 text-white px-3.5 py-2 rounded-lg hover:bg-gray-800 transition-colors shadow-sm disabled:opacity-60"
           >
             <Database className="w-4 h-4" />
-            {loadingSample ? "Carregando..." : "Carregar Base Exemplo RJ (50 pedidos)"}
+            {loadingSample ? "Carregando..." : "Base Transmissões (50)"}
           </button>
 
           <button

@@ -1,32 +1,46 @@
-# PlanOps AI — Planejamento Estratégico & Inteligência Operacional
+# PlanOps AI — Inteligência Operacional & Talk to your CSV
 
-Plataforma interativa de Business Intelligence e Inteligência Artificial (**Talk to your CSV**) desenvolvida para transformar dados operacionais brutos em diagnósticos financeiros, monitoramento de SLA e automação de alertas executivos por e-mail.
+Dashboard analítico agnóstico a domínio que transforma planilhas CSV em indicadores executivos, gráficos comparativos dinâmicos, diagnósticos via Inteligência Artificial (Google Gemini) e disparos automatizados de alertas por e-mail.
+
+O sistema conta com uma base padrão embutida de **Transmissões Esportivas (50 registros)** e detecta automaticamente a estrutura de qualquer outro CSV enviado via upload, reconfigurando KPIs, eixos de gráficos, filtros da tabela e perguntas sugeridas do chat sem exigir colunas fixas.
+
+---
 
 ## Principais Funcionalidades
 
-- **Ingestão Multi-Setor (CSV):** Carregamento instantâneo da base oficial (`planejamento_ops_rj.csv`) ou upload de qualquer planilha CSV estruturada (logística/delivery, serviços financeiros/bancários, e-commerce/fulfillment).
-- **Motor Matemático Determinístico:** Cálculo exato no front-end de GMV/Volume, Margem de Contribuição Total, Custo Operacional Médio, Taxa de Atraso e SLA por unidade, eliminando alucinações numéricas da IA.
-- **Agente Analista Contextual (Google Gemini):** Chat interativo que adapta sua terminologia e suas perguntas sugeridas ao setor da planilha carregada, com fila dinâmica de fallback entre modelos Flash.
-- **Automação de Alertas (Make.com + Gmail):** Disparo em 1 clique de relatórios executivos em HTML contendo métricas críticas, a pergunta feita ao agente e o plano de ação gerado pela IA para qualquer e-mail informado.
-- **Segurança via Serverless Proxy:** Integração com Gemini API e Webhooks protegida por Vercel Serverless Functions (`/api/gemini` e `/api/webhook`), mantendo credenciais ocultas do cliente.
+* **Detecção Automática de Schema:** Lê qualquer CSV (delimitado por `,` ou `;`), classifica colunas numéricas (diferenciando totais acumulados de médias e percentuais), identifica dimensões categóricas e reconhece linhas com status de alerta ou ocorrência.
+* **Gráficos Dinâmicos com Eixos Independentes:** Agrupa métricas por qualquer categoria da planilha (como Plataforma, Competição ou Formato) e utiliza eixos Y independentes para comparar grandezas de escalas diferentes sem achatamento visual, destacando categorias com alta taxa de alertas.
+* **Agente Analista com Resposta Adaptativa (Gemini Flash):**
+  * Gera sugestões de perguntas rápidas de acordo com o tema e os pontos críticos da planilha carregada.
+  * Adapta a profundidade da resposta ao tipo de pergunta: respostas diretas e curtas para consultas pontuais, tópicos analíticos para comparações e diagnósticos estruturados quando solicitado um resumo executivo.
+* **Automação de Alertas por E-mail (Make + Gmail):** Dispara via webhook um relatório HTML formatado contendo os indicadores consolidados, os pontos de atenção da base e o último diagnóstico gerado pelo agente de IA.
+* **Arquitetura Serverless:** Utiliza rotas `/api/gemini` e `/api/webhook` na Vercel para proteger chaves de API em produção, com suporte opcional a chave própria e webhook customizado diretamente pela interface.
+
+---
+
+## Bases de Dados para Teste
+
+1. **Base Padrão Embutida (`Carregar Base Exemplo`):**
+   * **Transmissões Esportivas (50 registros):** Métricas de audiência e operação ao vivo (`Visualizações Totais`, `Pico Simultâneo`, `Mensagens no Chat`, `Tempo Médio`, `Taxa de Retenção (%)`, `Status` e `Ocorrência` técnica) distribuídas entre diferentes competições, formatos e plataformas.
+2. **Arquivos CSV Adicionais na Raiz do Repositório (para testar via `Upload CSV`):**
+   * `ecommerce_fulfillment_50.csv` — Operações de e-commerce, pedidos, prazos e fulfillment.
+   * `operacoes_bancarias_50.csv` — Esteira de crédito, SLA, KYC e indicadores financeiros.
+   * `planejamento_ops_rj.csv` — Operações logísticas, custos de frete, margem de contribuição e tempos de entrega.
+
+---
 
 ## Stack Tecnológica
 
-- **Front-end:** React, TypeScript, Vite, Tailwind CSS, Lucide Icons
-- **Processamento de Dados:** PapaParse
-- **Inteligência Artificial:** Google Gemini REST API (Flash models)
-- **Back-end / Deploy:** Vercel Serverless Functions & Vercel Web Analytics
-- **Automação:** Make.com (Custom Webhook + Gmail)
+* **Frontend:** React, TypeScript, Vite, Tailwind CSS, Lucide Icons
+* **Dados & Visualização:** PapaParse, Recharts
+* **IA & Integrações:** Google Gemini API (com fallback automático entre modelos Flash), Make (Webhooks) e Vercel Serverless Functions
 
-## Bases de Dados de Teste
-
-- `public/planejamento_ops_rj.csv` — 50 operações de delivery no Rio de Janeiro (gargalos na Zona Oeste vs. alta eficiência na Zona Sul).
-- `operacoes_bancarias_50.csv` — 50 operações financeiras (Corporate, Private, Consignado, Câmbio e gargalos de KYC/antifraude).
-- `ecommerce_fulfillment_50.csv` — 50 pedidos de varejo omnichannel (Dark Stores urbanas vs. Centros de Distribuição).
+---
 
 ## Como Executar Localmente
 
-```bash
-npm install
-npm run dev
-```
+1. Clone o repositório e instale as dependências:
+   ```bash
+   git clone [https://github.com/seu-usuario/planops-ai.git](https://github.com/seu-usuario/planops-ai.git)
+   cd planops-ai
+   npm install

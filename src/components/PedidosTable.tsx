@@ -1,91 +1,178 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
-import type { Pedido } from "@/data/sampleData";
+import type { DataRow } from "@/data/sampleData";
+import {
+  detectMetricUnit,
+  formatMetricValue,
+  humanizeColumn,
+  isAlertRow,
+  type DatasetSchema,
+} from "@/lib/stats";
 
 interface Props {
-  pedidos: Pedido[];
+  rows: DataRow[];
+  schema: DatasetSchema;
 }
 
-const fmt = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-export default function PedidosTable({ pedidos }: Props) {
-  const [regiao, setRegiao] = useState("Todas");
-  const [bairro, setBairro] = useState("Todos");
-  const [status, setStatus] = useState("Todos");
+export default function PedidosTable({ rows, schema }: Props) {
+  const [filter1, setFilter1] = useState("Todos");
+  const [filter2, setFilter2] = useState("Todos");
+  const [statusFilter, setStatusFilter] = useState("Todos");
   const [q, setQ] = useState("");
 
-  const regioes = useMemo(() => ["Todas", ...Array.from(new Set(pedidos.map((p) => p.Regiao)))], [pedidos]);
-  const bairros = useMemo(() => ["Todos", ...Array.from(new Set(pedidos.map((p) => p.Bairro)))], [pedidos]);
-  const statuses = useMemo(() => ["Todos", ...Array.from(new Set(pedidos.map((p) => p.Status)))], [pedidos]);
+  useEffect(() => {
+    setFilter1("Todos");
+    setFilter2("Todos");
+    setStatusFilter("Todos");
+    setQ("");
+  }, [rows]);
+
+  const catCol1 = schema.categoryCols[0] ?? "";
+  const catCol2 = schema.categoryCols[1] ?? "";
+  const statusCol = schema.statusCol;
+
+  const opts1 = useMemo(
+    () => (catCol1 ? ["Todos", ...Array.from(new Set(rows.map((r) => String(r[catCol1] ?? ""))))] : []),
+    [rows, catCol1],
+  );
+  const opts2 = useMemo(
+    () => (catCol2 ? ["Todos", ...Array.from(new Set(rows.map((r) => String(r[catCol2] ?? ""))))] : []),
+    [rows, catCol2],
+  );
+  const statusOpts = useMemo(
+    () => (statusCol ? ["Todos", ...Array.from(new Set(rows.map((r) => String(r[statusCol] ?? ""))))] : []),
+    [rows, statusCol],
+  );
 
   const filtered = useMemo(() => {
-    return pedidos.filter((p) => {
-      if (regiao !== "Todas" && p.Regiao !== regiao) return false;
-      if (bairro !== "Todos" && p.Bairro !== bairro) return false;
-      if (status !== "Todos" && p.Status !== status) return false;
+    return rows.filter((r) => {
+      if (catCol1 && filter1 !== "Todos" && String(r[catCol1]) !== filter1) return false;
+      if (catCol2 && filter2 !== "Todos" && String(r[catCol2]) !== filter2) return false;
+      if (statusCol && statusFilter !== "Todos" && String(r[statusCol]) !== statusFilter) return false;
       if (q.trim()) {
         const s = q.toLowerCase();
-        if (!(`${p.ID_Pedido} ${p.Bairro} ${p.Categoria} ${p.Motivo_Atraso}`.toLowerCase().includes(s))) return false;
+        const blob = Object.values(r).join(" ").toLowerCase();
+        if (!blob.includes(s)) return false;
       }
       return true;
     });
-  }, [pedidos, regiao, bairro, status, q]);
+  }, [rows, catCol1, catCol2, statusCol, filter1, filter2, statusFilter, q]);
 
-  const selectCls = "text-sm border border-gray-200 rounded-lg px-2.5 py-1.5 bg-white text-[#1E1E1E] outline-none focus:border-[#EA1D2C]";
+  const visibleCols = schema.columns;
+  const selectCls =
+    "text-sm border border-gray-200 rounded-lg px-2.5 py-1.5 bg-white text-[#1E1E1E] outline-none focus:border-[#EA1D2C]";
 
   return (
     <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
       <div className="p-4 flex items-center gap-2 flex-wrap border-b border-gray-100">
-        <h3 className="text-sm font-semibold text-[#1E1E1E] mr-auto">Tabela de Pedidos ({filtered.length})</h3>
+        <h3 className="text-sm font-semibold text-[#1E1E1E] mr-auto">
+          Tabela de {schema.entityPlural} ({filtered.length})
+        </h3>
         <div className="relative">
           <Search className="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar…" className={`pl-8 ${selectCls}`} />
         </div>
-        <select value={regiao} onChange={(e) => setRegiao(e.target.value)} className={selectCls}>{regioes.map((r) => <option key={r}>{r}</option>)}</select>
-        <select value={bairro} onChange={(e) => setBairro(e.target.value)} className={selectCls}>{bairros.map((r) => <option key={r}>{r}</option>)}</select>
-        <select value={status} onChange={(e) => setStatus(e.target.value)} className={selectCls}>{statuses.map((r) => <option key={r}>{r}</option>)}</select>
+        {catCol1 && (
+          <select value={filter1} onChange={(e) => setFilter1(e.target.value)} className={selectCls}>
+            {opts1.map((o) => (
+              <option key={o} value={o}>
+                {o === "Todos" ? `${humanizeColumn(catCol1)}: Todos` : o}
+              </option>
+            ))}
+          </select>
+        )}
+        {catCol2 && (
+          <select value={filter2} onChange={(e) => setFilter2(e.target.value)} className={selectCls}>
+            {opts2.map((o) => (
+              <option key={o} value={o}>
+                {o === "Todos" ? `${humanizeColumn(catCol2)}: Todos` : o}
+              </option>
+            ))}
+          </select>
+        )}
+        {statusCol && (
+          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className={selectCls}>
+            {statusOpts.map((o) => (
+              <option key={o} value={o}>
+                {o === "Todos" ? "Status: Todos" : o}
+              </option>
+            ))}
+          </select>
+        )}
       </div>
-      <div className="overflow-auto max-h-[420px]">
-        <table className="w-full text-xs">
-          <thead className="bg-gray-50 sticky top-0">
+
+      <div className="overflow-x-auto overflow-y-auto max-h-[420px]">
+        <table className="w-full min-w-max text-xs">
+          <thead className="bg-gray-50 sticky top-0 z-10">
             <tr className="text-left text-gray-500">
-              <th className="px-3 py-2 font-medium">ID</th>
-              <th className="px-3 py-2 font-medium">Data</th>
-              <th className="px-3 py-2 font-medium">Região</th>
-              <th className="px-3 py-2 font-medium">Bairro</th>
-              <th className="px-3 py-2 font-medium text-right">Pedido</th>
-              <th className="px-3 py-2 font-medium text-right">Frete</th>
-              <th className="px-3 py-2 font-medium text-right">Margem</th>
-              <th className="px-3 py-2 font-medium text-right">Tempo</th>
-              <th className="px-3 py-2 font-medium">Status</th>
-              <th className="px-3 py-2 font-medium">Motivo Atraso</th>
+              {visibleCols.map((col) => {
+                const isNum = schema.numericCols.includes(col);
+                return (
+                  <th key={col} className={`px-3 py-2 font-medium whitespace-nowrap ${isNum ? "text-right" : ""}`}>
+                    {humanizeColumn(col)}
+                  </th>
+                );
+              })}
             </tr>
           </thead>
           <tbody>
-            {filtered.map((p) => {
-              const atrasado = String(p.Status).toLowerCase() === "atrasado";
-              const margemNeg = p.Margem_Contribuicao_RS < 0;
+            {filtered.map((row, idx) => {
+              const rowAlert = isAlertRow(row, schema.statusCol, schema.reasonCol);
               return (
-                <tr key={p.ID_Pedido} className="border-t border-gray-100 hover:bg-gray-50">
-                  <td className="px-3 py-2 font-medium text-[#1E1E1E]">{p.ID_Pedido}</td>
-                  <td className="px-3 py-2 text-gray-600">{p.Data}</td>
-                  <td className="px-3 py-2 text-gray-600">{p.Regiao}</td>
-                  <td className="px-3 py-2 text-gray-700">{p.Bairro}</td>
-                  <td className="px-3 py-2 text-right text-gray-700">R$ {fmt(p.Valor_Pedido_RS)}</td>
-                  <td className="px-3 py-2 text-right text-gray-700">R$ {fmt(p.Custo_Frete_RS)}</td>
-                  <td className={`px-3 py-2 text-right font-semibold ${margemNeg ? "text-[#EA1D2C]" : "text-green-600"}`}>R$ {fmt(p.Margem_Contribuicao_RS)}</td>
-                  <td className={`px-3 py-2 text-right ${p.Tempo_Entrega_Min > 35 ? "text-[#EA1D2C] font-semibold" : "text-gray-700"}`}>{p.Tempo_Entrega_Min}</td>
-                  <td className="px-3 py-2">
-                    <span className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-medium ${atrasado ? "bg-red-100 text-[#EA1D2C]" : "bg-green-100 text-green-700"}`}>
-                      {p.Status}
-                    </span>
-                  </td>
-                  <td className="px-3 py-2 text-gray-500">{p.Motivo_Atraso || "—"}</td>
+                <tr key={String(row[schema.idCol] ?? idx)} className="border-t border-gray-100 hover:bg-gray-50">
+                  {visibleCols.map((col, colIdx) => {
+                    const val = row[col];
+                    const isNum = typeof val === "number";
+
+                    if (col === statusCol) {
+                      return (
+                        <td key={col} className="px-3 py-2 whitespace-nowrap">
+                          <span
+                            className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-medium ${
+                              rowAlert ? "bg-red-100 text-[#EA1D2C]" : "bg-green-100 text-green-700"
+                            }`}
+                          >
+                            {String(val)}
+                          </span>
+                        </td>
+                      );
+                    }
+
+                    if (isNum) {
+                      const unit = detectMetricUnit(col);
+                      const neg = val < 0;
+                      return (
+                        <td
+                          key={col}
+                          className={`px-3 py-2 text-right whitespace-nowrap ${
+                            neg ? "text-[#EA1D2C] font-semibold" : "text-gray-700"
+                          }`}
+                        >
+                          {formatMetricValue(val, unit)}
+                        </td>
+                      );
+                    }
+
+                    return (
+                      <td
+                        key={col}
+                        className={`px-3 py-2 whitespace-nowrap ${
+                          colIdx === 0 ? "font-medium text-[#1E1E1E]" : "text-gray-600"
+                        }`}
+                      >
+                        {String(val ?? "—")}
+                      </td>
+                    );
+                  })}
                 </tr>
               );
             })}
             {filtered.length === 0 && (
-              <tr><td colSpan={10} className="px-3 py-8 text-center text-gray-400">Nenhum pedido encontrado.</td></tr>
+              <tr>
+                <td colSpan={visibleCols.length || 1} className="px-3 py-8 text-center text-gray-400">
+                  Nenhum registro encontrado.
+                </td>
+              </tr>
             )}
           </tbody>
         </table>

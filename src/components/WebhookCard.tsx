@@ -44,24 +44,25 @@ export default function WebhookCard({ ctx, lastQuestion, lastDiagnosis }: Props)
   const [payload, setPayload] = useState("");
 
   const buildPayload = (recipientEmail: string) => {
-    const bairrosCriticos = ctx.bairrosCriticos.map((b) => ({
-      bairro: b.bairro,
-      regiao: b.regiao,
-      margem_total_rs: b.margemTotal,
-      frete_medio_rs: b.freteMedio,
-      taxa_atraso_pct: b.taxaAtraso,
-      tempo_medio_min: b.tempoMedio,
-      total_pedidos: b.totalPedidos,
+    const criticos = ctx.bairrosCriticos.map((b) => ({
+      categoria: b.bairro,
+      subcategoria: b.regiao,
+      taxa_alerta_pct: b.taxaAtraso,
+      total_registros: b.totalPedidos,
     }));
 
-    const listaHtml = bairrosCriticos.length
-      ? bairrosCriticos
+    const listaHtml = criticos.length
+      ? criticos
           .map(
             (b) =>
-              `<li><b>${b.bairro} (${b.regiao})</b>: Margem R$ ${b.margem_total_rs.toFixed(2)} | Custo médio R$ ${b.frete_medio_rs.toFixed(2)} | Atraso ${b.taxa_atraso_pct.toFixed(1)}% (${b.tempo_medio_min.toFixed(0)} min)</li>`,
+              `<li><b>${b.categoria}</b>: ${b.total_registros} registros | Taxa de alerta ${b.taxa_alerta_pct.toFixed(1)}%</li>`,
           )
           .join("")
       : "<li>Nenhuma anomalia crítica detectada na base atual.</li>";
+
+    const resumoCardsHtml = ctx.kpis.dynamicCards
+      .map((c) => `<b>${c.label}:</b> ${c.formatted}`)
+      .join(" | ");
 
     const perguntaHtml = lastQuestion
       ? `<p style="background: #F3F4F6; padding: 10px 12px; border-left: 3px solid #EA1D2C; margin: 8px 0 12px; color: #1E1E1E;"><b>Pergunta enviada ao Agente:</b> ${lastQuestion}</p>`
@@ -73,20 +74,14 @@ export default function WebhookCard({ ctx, lastQuestion, lastDiagnosis }: Props)
       origem: "PlanOps AI",
       timestamp: new Date().toISOString(),
       email_destino: recipientEmail,
-      bairros_criticos: bairrosCriticos,
-      resumo_geral: {
-        volume_pedidos: ctx.kpis.volumePedidos,
-        gmv_rs: ctx.kpis.receitaBruta,
-        margem_total_rs: ctx.kpis.margemTotal,
-        taxa_atraso_pct: ctx.kpis.taxaAtraso,
-        tempo_medio_min: ctx.kpis.tempoMedio,
-      },
+      itens_criticos: criticos,
+      resumo_geral: ctx.kpis.dynamicCards,
       ultima_pergunta_ia: lastQuestion || "Nenhuma pergunta registrada.",
       ultimo_diagnostico_ia: lastDiagnosis || "Sem diagnóstico disponível ainda.",
       resumo_email_html: `
         <h3>🚨 Alerta Operacional — PlanOps AI</h3>
-        <p><b>Resumo Geral:</b> ${ctx.kpis.volumePedidos} operações | Volume R$ ${ctx.kpis.receitaBruta.toFixed(2)} | Margem Total R$ ${ctx.kpis.margemTotal.toFixed(2)} | Atraso ${ctx.kpis.taxaAtraso.toFixed(1)}%</p>
-        <h4>Unidades Críticas Identificadas:</h4>
+        <p>${resumoCardsHtml}</p>
+        <h4>Pontos de Atenção Identificados:</h4>
         <ul>${listaHtml}</ul>
         <h4>Diagnóstico do Agente IA:</h4>
         ${perguntaHtml}

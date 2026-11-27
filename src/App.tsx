@@ -1,20 +1,21 @@
 import { useMemo, useState } from "react";
+import { Database } from "lucide-react";
 import Header from "@/components/Header";
 import KpiCards from "@/components/KpiCards";
 import Charts from "@/components/Charts";
 import WebhookCard from "@/components/WebhookCard";
 import PedidosTable from "@/components/PedidosTable";
 import ChatAgent from "@/components/ChatAgent";
-import { sampleDataRJ, type Pedido } from "@/data/sampleData";
-import { computeKpis, computeBairroStats, buildAiContext } from "@/lib/stats";
+import { sampleDataSports, type DataRow } from "@/data/sampleData";
+import { computeKpis, buildAiContext, detectSchema } from "@/lib/stats";
 
 export default function App() {
-  const [pedidos, setPedidos] = useState<Pedido[]>([]);
+  const [rows, setRows] = useState<DataRow[]>([]);
   const [source, setSource] = useState<string>("");
 
-  const kpis = useMemo(() => computeKpis(pedidos), [pedidos]);
-  const bairroStats = useMemo(() => computeBairroStats(pedidos), [pedidos]);
-  const aiContext = useMemo(() => (pedidos.length ? buildAiContext(pedidos) : null), [pedidos]);
+  const schema = useMemo(() => detectSchema(rows), [rows]);
+  const kpis = useMemo(() => computeKpis(rows), [rows]);
+  const aiContext = useMemo(() => (rows.length ? buildAiContext(rows) : null), [rows]);
   const [lastQuestion, setLastQuestion] = useState<string | null>(null);
   const [lastDiagnosis, setLastDiagnosis] = useState<string | null>(null);
 
@@ -24,14 +25,14 @@ export default function App() {
   };
 
   const loadSample = () => {
-    setPedidos(sampleDataRJ);
-    setSource("Base Exemplo RJ (50 pedidos)");
+    setRows(sampleDataSports);
+    setSource("transmissoes_esportivas.csv (50 transmissões)");
     setLastQuestion(null);
     setLastDiagnosis(null);
   };
 
-  const loadCsv = (p: Pedido[], name: string) => {
-    setPedidos(p);
+  const loadCsv = (data: DataRow[], name: string) => {
+    setRows(data);
     setSource(name);
     setLastQuestion(null);
     setLastDiagnosis(null);
@@ -42,28 +43,34 @@ export default function App() {
       <Header onLoadSample={loadSample} onLoadCsv={loadCsv} />
 
       <div className="flex-1 flex flex-col lg:flex-row min-h-0">
-        {/* Left panel — 65% */}
         <main className="lg:w-[65%] p-4 space-y-4 overflow-auto">
-          {pedidos.length === 0 ? (
-            <div className="bg-white border border-gray-200 rounded-xl p-10 text-center text-gray-500 mt-8">
+          {rows.length === 0 ? (
+            <div className="bg-white border border-gray-200 rounded-xl p-10 text-center text-gray-500 mt-8 space-y-4">
               <p className="text-sm">
-                Nenhuma base carregada. Clique em <strong>Carregar Base Exemplo RJ</strong> ou faça <strong>Upload CSV</strong> para começar.
+                Nenhuma base carregada. Clique em <strong>Carregar Base Exemplo (50)</strong> ou faça <strong>Upload CSV</strong> para começar.
               </p>
+              <button
+                onClick={loadSample}
+                className="inline-flex items-center gap-2 text-sm bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors shadow-sm"
+              >
+                <Database className="w-4 h-4" />
+                Carregar Base Exemplo (50 transmissões)
+              </button>
             </div>
           ) : (
             <>
               <div className="text-xs text-gray-500">
-                Base ativa: <span className="font-medium text-[#1E1E1E]">{source}</span> — {pedidos.length} pedidos
+                Base ativa: <span className="font-medium text-[#1E1E1E]">{source}</span> — {rows.length}{" "}
+                {schema.entityPlural.toLowerCase()}
               </div>
               <KpiCards kpis={kpis} />
-              <Charts bairros={bairroStats} />
+              <Charts rows={rows} schema={schema} />
               <WebhookCard ctx={aiContext!} lastQuestion={lastQuestion} lastDiagnosis={lastDiagnosis} />
-              <PedidosTable pedidos={pedidos} />
+              <PedidosTable rows={rows} schema={schema} />
             </>
           )}
         </main>
 
-        {/* Right panel — 35% fixed */}
         <aside className="lg:w-[35%] h-[55vh] lg:h-auto lg:sticky lg:top-[65px] shrink-0">
           <ChatAgent ctx={aiContext} onDiagnosis={handleDiagnosis} />
         </aside>

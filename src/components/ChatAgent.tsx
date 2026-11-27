@@ -1,39 +1,32 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Send, Sparkles, Loader2, MessageSquare, AlertCircle } from "lucide-react";
-import type { AiContext } from "@/lib/stats";
+import { humanizeColumn, type AiContext } from "@/lib/stats";
 import { askGemini, getApiKey, type ChatMessage } from "@/lib/gemini";
 
 function buildDynamicQuestions(ctx: AiContext | null): string[] {
   if (!ctx) {
     return [
-      "Quais unidades tiveram o pior custo-benefício operacional e onde houve anomalia de SLA?",
-      "Onde estamos perdendo margem de contribuição e como corrigir?",
+      "Quais categorias tiveram o pior desempenho operacional e onde houve alertas?",
+      "Quais são os principais gargalos identificados nesta base?",
       "Gere um resumo executivo semanal para Planejamento Estratégico.",
     ];
   }
 
-  const serialized = JSON.stringify(ctx).toLowerCase();
   const topCritical = ctx.bairrosCriticos?.[0];
+  const primaryCat = ctx.schema?.categoryCols?.[0] ? humanizeColumn(ctx.schema.categoryCols[0]) : "categoria";
+  const domain = ctx.schema?.domain;
 
-  const isBanking =
-    serialized.includes("consignado") ||
-    serialized.includes("crédito") ||
-    serialized.includes("câmbio") ||
-    serialized.includes("kyc") ||
-    serialized.includes("corporate") ||
-    serialized.includes("private") ||
-    serialized.includes("microcrédito") ||
-    serialized.includes("recebíveis");
+  if (domain === "sports") {
+    return [
+      topCritical
+        ? `Por que ${topCritical.bairro} apresenta ${topCritical.taxaAtraso.toFixed(1)}% de alertas técnicos e queda de retenção?`
+        : "Quais competições e plataformas lideram em visualizações simultâneas e engajamento no chat?",
+      "Compare o desempenho e a retenção média entre YouTube, Twitch e TikTok Live.",
+      "Gere um resumo executivo das transmissões esportivas e ocorrências técnicas para a operação.",
+    ];
+  }
 
-  const isDelivery =
-    serialized.includes("entregador") ||
-    serialized.includes("pizza") ||
-    serialized.includes("lanches") ||
-    serialized.includes("japonesa") ||
-    serialized.includes("copacabana") ||
-    serialized.includes("barra da tijuca");
-
-  if (isBanking) {
+  if (domain === "banking") {
     return [
       topCritical
         ? `Por que ${topCritical.bairro} (${topCritical.regiao}) está com margem negativa e estouro de SLA?`
@@ -43,7 +36,7 @@ function buildDynamicQuestions(ctx: AiContext | null): string[] {
     ];
   }
 
-  if (isDelivery) {
+  if (domain === "delivery") {
     return [
       topCritical
         ? `Por que ${topCritical.bairro} (${topCritical.regiao}) lidera o prejuízo logístico e como corrigir?`
@@ -55,10 +48,10 @@ function buildDynamicQuestions(ctx: AiContext | null): string[] {
 
   return [
     topCritical
-      ? `Quais fatores explicam a margem negativa em ${topCritical.bairro} (${topCritical.regiao}) e como corrigir?`
-      : "Quais unidades tiveram o pior custo-benefício operacional e onde houve anomalia de SLA?",
-    "Onde estamos perdendo margem de contribuição e quais gargalos impactam mais o SLA?",
-    "Gere um resumo executivo semanal da operação para Planejamento Estratégico.",
+      ? `Quais fatores explicam os alertas em ${topCritical.bairro} (${primaryCat}) e como corrigir?`
+      : `Compare os principais indicadores agrupados por ${primaryCat} e destaque os gargalos.`,
+    "Quais anomalias ou padrões mais impactam o resultado geral desta planilha?",
+    "Gere um resumo executivo semanal da base analisada para Planejamento Estratégico.",
   ];
 }
 
@@ -135,7 +128,7 @@ export default function ChatAgent({ ctx, onDiagnosis }: Props) {
         {messages.length === 0 && !loading && (
           <div className="text-center text-gray-400 mt-10 px-4">
             <MessageSquare className="w-8 h-8 mx-auto mb-2 opacity-40" />
-            <p className="text-sm">Carregue uma base e faça uma pergunta sobre seus dados operacionais.</p>
+            <p className="text-sm">Faça uma pergunta sobre os dados carregados ou envie qualquer CSV.</p>
           </div>
         )}
         {messages.map((m, i) => (
